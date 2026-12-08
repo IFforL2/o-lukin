@@ -671,7 +671,7 @@ squiffy.story.sections = {
 			s.textContent = `
 			    @font-face {
 			        font-family: 'Nishiki-teki-lili';
-			        src: url('./Nishiki-teki-lili.ttf')
+			        src: url('https://raw.githubusercontent.com/RetSamys/nishiki-teki-lili/main/nishiki-teki-lili.ttf')
 			        format('truetype');
 			        font-weight: normal;
 			        font-style: normal;
@@ -685,21 +685,6 @@ squiffy.story.sections = {
 			setTimeout(() => localStorage.clear(), 1000);
 		},
 		'passages': {
-			'maybe': {
-				'text': "",
-				'js': function() {
-					const urlParams = new URLSearchParams(window.location.search);
-					const query = urlParams.get('q');
-					squiffy.set("q", query || "toki");
-				},
-			},
-			'or maybe': {
-				'text': "",
-				'js': function() {
-					const query = new URLSearchParams(window.location.search).get('q');
-					if (query) {document.getElementById('search-box').textContent = query; squiffy.set("query", query || "toki")}
-				},
-			},
 		},
 	},
 }
