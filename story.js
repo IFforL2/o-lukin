@@ -666,21 +666,6 @@ squiffy.story.sections = {
 			squiffy.set("q", query || "toki");
 			window.applyNishikiFont = function() {
 			if (document.getElementById('nishiki-font-style')) return;
-			const s = document.createElement('style');
-			s.id = 'nishiki-font-style';
-			s.textContent = `
-			    @font-face {
-			        font-family: 'Nishiki-teki-lili';
-			        src: url('https://raw.githubusercontent.com/RetSamys/nishiki-teki-lili/main/nishiki-teki-lili.ttf')
-			        format('truetype');
-			        font-weight: normal;
-			        font-style: normal;
-			    }
-			    * {
-			        font-family: 'Nishiki-teki-lili', sans-serif !important;
-			    }
-			`;
-			document.head.appendChild(s);
 			};
 			setTimeout(() => localStorage.clear(), 1000);
 		},
