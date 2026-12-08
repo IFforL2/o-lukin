@@ -664,18 +664,23 @@ squiffy.story.sections = {
 			    const urlParams = new URLSearchParams(window.location.search);
 			const query = urlParams.get('q');
 			squiffy.set("q", query || "toki");
-			 window.applyNishikiFont = function() {
-			    const s = document.createElement('style');
-			    s.textContent = `
-			        @font-face {
-			            font-family: 'Nishiki-teki-lili';
-			            src: url('https://githubusercontent.com') format('truetype');
-			        }
-			        * {
-			            font-family: 'Nishiki-teki-lili' !important;
-			        }
-			    `;
-			    document.head.appendChild(s);
+			window.applyNishikiFont = function() {
+			if (document.getElementById('nishiki-font-style')) return;
+			const s = document.createElement('style');
+			s.id = 'nishiki-font-style';
+			s.textContent = `
+			    @font-face {
+			        font-family: 'Nishiki-teki-lili';
+			        src: url('./Nishiki-teki-lili.ttf')
+			        format('truetype');
+			        font-weight: normal;
+			        font-style: normal;
+			    }
+			    * {
+			        font-family: 'Nishiki-teki-lili', sans-serif !important;
+			    }
+			`;
+			document.head.appendChild(s);
 			};
 			setTimeout(() => localStorage.clear(), 1000);
 		},
