@@ -661,6 +661,7 @@ squiffy.story.sections = {
 	'_default': {
 		'text': "<p><span id=\"q2\" contenteditable=\"true\" style=\"font-family: Nishiki-teki-lili; font-size: 40px;\">{q}</span> <br> <span style=\"font-family: Nishiki-teki-lili;\"><a class=\"squiffy-link link-section\" data-section=\"ilo pana\" role=\"link\" tabindex=\"0\">ilo pana</a></span></p>",
 		'js': function() {
+			//https://github.com/IFforL2/o-lukin/edit/main/story.js
 			    const urlParams = new URLSearchParams(window.location.search);
 			const query = urlParams.get('q');
 			squiffy.set("q", query || "toki");
@@ -673,23 +674,13 @@ squiffy.story.sections = {
 		},
 	},
 	'ilo pana': {
-		'text': "<p>&lbrack;{nimi}&rbrack;&lpar;https:&#47;&#47;ifforl2.github.io/o-lukin/?q=<span style=\"font-family: Nishiki-teki-lili;\">{q2}</span>&rpar;</p>",
+		'text': "<p>&emsp; <span style=\"font-family:Nishiki-teki-lili;\">{q2}</span> &lbrack;{nimi}&rbrack;&lpar;https:&#47;&#47;ifforl2.github.io/o-lukin/?q=<span style=\"font-family: Nishiki-teki-lili;\">{q2}</span>&rpar;</p>",
 		'attributes': ["random:nimi=&#10992;&#7139;&#8760;&#8595;|&#20013;&#7139;|&#20013;&#7139;&#8735;&#42518;&#9697;|&#5234;K&#7139;&#8760;&#8595;|&#5234;K&#21514;&#20013;&#8595;&#78013;&#7139;&#8811;&#42518;&#9697;&#8595;|&#10992;&#7139;&#21514;&#20013;&#8595;|&#20013;K&#8735;&#42518;&#9697;"],
+		'js': function() {
+			var q2 = get("q2").replace(/<br>/g,"&lt;br&gt;");
+			set("q2", q2);
+		},
 		'passages': {
-			'still trying': {
-				'text': "<p><span style=\"font-family: Nishiki-teki-lili; font-size: 30px;\"><a class=\"squiffy-link link-passage\" data-passage=\"share\" role=\"link\" tabindex=\"0\">󱤴󱥷󱤖󱦖󱤓󱤉󱥠󱦕󱥖</a></span></p>",
-			},
-			'share': {
-				'text': "<p>&lbrack;{nimi}&rbrack;&lpar;<a href=\"https://ifforl2.github.io/o-lukin/?q={q}\">https://ifforl2.github.io/o-lukin/?q={q}</a>&rpar;</p>",
-				'js': function() {
-					var textarea = document.createElement('textarea');
-					textarea.value = decodeURIComponent(get("q")).replace(/&#(\d+);/g, function(match, number) { return String.fromCodePoint(number); });
-					document.body.appendChild(textarea);
-					textarea.select();
-					document.execCommand('copy');
-					document.body.removeChild(textarea);
-				},
-			},
 		},
 	},
 }
