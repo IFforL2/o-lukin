@@ -674,9 +674,10 @@ squiffy.story.sections = {
 		},
 	},
 	'ilo pana': {
-		'text': "<p>&emsp; <span style=\"font-family:Nishiki-teki-lili;\">{q2}</span> &lbrack;{nimi}&rbrack;&lpar;https:&#47;&#47;ifforl2.github.io/o-lukin/?q=<span style=\"font-family: Nishiki-teki-lili;\">{q2}</span>&rpar;</p>",
+		'text': "<p>&emsp; <span style=\"font-family:Nishiki-teki-lili;\">{q3}</span> &lbrack;{nimi}&rbrack;&lpar;https:&#47;&#47;ifforl2.github.io/o-lukin/?q=<span style=\"font-family: Nishiki-teki-lili;\">{q2}</span>&rpar;</p>",
 		'attributes': ["random:nimi=&#10992;&#7139;&#8760;&#8595;|&#20013;&#7139;|&#20013;&#7139;&#8735;&#42518;&#9697;|&#5234;K&#7139;&#8760;&#8595;|&#5234;K&#21514;&#20013;&#8595;&#78013;&#7139;&#8811;&#42518;&#9697;&#8595;|&#10992;&#7139;&#21514;&#20013;&#8595;|&#20013;K&#8735;&#42518;&#9697;"],
 		'js': function() {
+			set("q3", get("q2"));
 			var q2 = get("q2").replace(/<br>/g,"&lt;br&gt;");
 			set("q2", q2);
 		},
